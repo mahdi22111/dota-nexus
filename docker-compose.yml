@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    container_name: dota-nexus
+    restart: unless-stopped
+    # فقط از داخل سرور قابل دسترسی است؛ دسترسی عمومی از طریق Nginx انجام می‌شود
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=production
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
