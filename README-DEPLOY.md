@@ -20,7 +20,7 @@ sudo ufw enable
 
 ## ۳. دریافت کد و اجرا
 ```bash
-git clone <آدرس-مخزن> ~/dota-nexus
+git clone <https://github.com/mahdi22111/dota-nexus> ~/dota-nexus
 cd ~/dota-nexus
 docker compose up -d --build
 curl -I http://127.0.0.1:3000   # باید 200 برگرداند
