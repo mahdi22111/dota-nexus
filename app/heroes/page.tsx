@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Shield } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import HeroGrid from "@/components/HeroGrid";
@@ -20,5 +21,15 @@ export default async function HeroesPage() {
       </PageHeader>
       <HeroGrid heroes={snap.heroes} />
     </div>
+  );
+}
+
+export async function generateMetadata() {
+  const snap = await getSnapshot();
+  return pageMeta(
+    "قهرمان‌های Dota 2",
+    "فهرست قهرمان‌های Dota 2 با نرخ انتخاب، برد و بن و تعداد مسابقات هر قهرمان.",
+    "/heroes",
+    snap.mode === "live",
   );
 }

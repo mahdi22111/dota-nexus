@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Compass } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
@@ -21,3 +22,5 @@ export default function DraftPage() {
     </div>
   );
 }
+
+export const metadata = pageMeta("راهنمای انتخاب قهرمان Dota 2", "پیشنهاد قهرمان بر اساس تیم و حریف (به‌زودی)", "/draft", false);

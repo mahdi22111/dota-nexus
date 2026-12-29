@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Tv } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
@@ -16,3 +17,5 @@ export default function MatchesPage() {
     </div>
   );
 }
+
+export const metadata = pageMeta("مسابقات Dota 2", "جست‌وجوی مسابقات Dota 2 با شناسه (به‌زودی)", "/matches", false);

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Scale } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import CompareView from "@/components/CompareView";
@@ -20,5 +21,15 @@ export default async function ComparePage() {
       </PageHeader>
       <CompareView heroes={snap.heroes} />
     </div>
+  );
+}
+
+export async function generateMetadata() {
+  const snap = await getSnapshot();
+  return pageMeta(
+    "مقایسه قهرمان‌های Dota 2",
+    "مقایسهٔ نرخ انتخاب، برد و بن تا سه قهرمان Dota 2 کنار هم.",
+    "/compare",
+    snap.mode === "live",
   );
 }

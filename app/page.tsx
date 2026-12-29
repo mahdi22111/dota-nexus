@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import {
   Activity,
   Ban,
@@ -180,5 +181,15 @@ export default async function DashboardPage() {
         <HeroPickChart data={heroes} />
       </section>
     </div>
+  );
+}
+
+export async function generateMetadata() {
+  const snap = await getSnapshot();
+  return pageMeta(
+    "داشبورد آمار Dota 2",
+    "داشبورد زندهٔ Dota 2 با پرانتخاب‌ترین، پربرد‌ترین و پربن‌ترین قهرمان‌ها به زبان فارسی.",
+    "/",
+    snap.mode === "live",
   );
 }

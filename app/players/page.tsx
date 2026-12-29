@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Users } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
@@ -16,3 +17,5 @@ export default function PlayersPage() {
     </div>
   );
 }
+
+export const metadata = pageMeta("بازیکنان Dota 2", "جست‌وجوی بازیکنان Dota 2 (به‌زودی)", "/players", false);

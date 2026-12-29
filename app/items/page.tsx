@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Package } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
@@ -16,3 +17,5 @@ export default function ItemsPage() {
     </div>
   );
 }
+
+export const metadata = pageMeta("آیتم‌های Dota 2", "آمار خرید و برد آیتم‌های Dota 2 (به‌زودی)", "/items", false);

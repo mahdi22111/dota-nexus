@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Gauge } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import HeroTable from "@/components/HeroTable";
@@ -24,5 +25,15 @@ export default async function MetaPage() {
       </PageHeader>
       <HeroTable heroes={snap.heroes} />
     </div>
+  );
+}
+
+export async function generateMetadata() {
+  const snap = await getSnapshot();
+  return pageMeta(
+    "متای Dota 2",
+    "جدول کامل متای Dota 2 با نرخ انتخاب، نرخ برد و نرخ بن هر قهرمان، به‌روز و به فارسی.",
+    "/meta",
+    snap.mode === "live",
   );
 }

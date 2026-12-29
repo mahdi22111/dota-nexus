@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Trophy } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
@@ -16,3 +17,5 @@ export default function ProPage() {
     </div>
   );
 }
+
+export const metadata = pageMeta("آمار حرفه‌ای‌های Dota 2", "آمار مسابقات و بازیکنان حرفه‌ای Dota 2 (به‌زودی)", "/pro", false);

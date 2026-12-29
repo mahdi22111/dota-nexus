@@ -1,6 +1,10 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://example.com}
+        GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
     container_name: dota-nexus
     restart: unless-stopped
     # فقط از داخل سرور قابل دسترسی است؛ دسترسی عمومی از طریق Nginx انجام می‌شود
@@ -8,7 +12,7 @@ services:
       - "127.0.0.1:3000:3000"
     environment:
       - NODE_ENV=production
-      # کلید اختیاری OpenDota از فایل .env خوانده می‌شود (در گیت نگه داشته نمی‌شود)
+      - SITE_URL=${SITE_URL:-https://example.com}
       - OPENDOTA_API_KEY=${OPENDOTA_API_KEY:-}
     logging:
       driver: json-file

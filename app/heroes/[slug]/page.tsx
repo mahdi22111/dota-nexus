@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Ban, Crown, Swords, Target } from "lucide-react";
@@ -67,5 +68,17 @@ export default async function HeroDetailPage({ params }: { params: { slug: strin
         ]}
       />
     </div>
+  );
+}
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const snap = await getSnapshot();
+  const hero = snap.heroes.find((h) => heroSlug(h.name) === params.slug);
+  if (!hero) return { title: "قهرمان پیدا نشد" };
+  return pageMeta(
+    `${hero.name}، آمار و نرخ برد در Dota 2`,
+    `آمار ${hero.name} در Dota 2: نرخ انتخاب ${pct(hero.pick)}، نرخ برد ${pct(hero.win)} و نرخ بن ${pct(hero.ban)}.`,
+    `/heroes/${heroSlug(hero.name)}`,
+    snap.mode === "live" && hero.matches >= MIN_RELIABLE_MATCHES,
   );
 }
