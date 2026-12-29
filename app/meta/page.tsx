@@ -1,25 +1,28 @@
-import { Activity } from "lucide-react";
+import { Gauge } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import HeroTable from "@/components/HeroTable";
 import DemoBanner from "@/components/DemoBanner";
-import { DEMO_HEROES, DEMO_META } from "@/lib/demo-data";
+import { getSnapshot } from "@/lib/data";
 import { fmt } from "@/lib/format";
 
-export default function MetaPage() {
+export const revalidate = 3600;
+
+export default async function MetaPage() {
+  const snap = await getSnapshot();
   return (
     <div className="space-y-8">
       <PageHeader
-        icon={Activity}
+        icon={Gauge}
         tone="violet"
         title="متای بازی"
         description="جدول کامل قهرمان‌ها با نرخ انتخاب، برد و بن. روی هر ستون کلیک کنید تا مرتب شود. نرخ برد قهرمان‌های با نمونهٔ کم کم‌رنگ نشان داده می‌شود."
       >
-        <DemoBanner />
+        <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
         <p className="text-sm text-nexus-muted">
-          بازه زمانی: {DEMO_META.timeRange}، پچ: {DEMO_META.patch}، حجم نمونه: {fmt(DEMO_META.totalMatches)} مسابقه
+          بازه زمانی: {snap.meta.timeRange}، پچ: {snap.meta.patch}، حجم نمونه: {fmt(snap.meta.totalMatches)} مسابقه
         </p>
       </PageHeader>
-      <HeroTable heroes={DEMO_HEROES} />
+      <HeroTable heroes={snap.heroes} />
     </div>
   );
 }

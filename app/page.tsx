@@ -1,5 +1,7 @@
 import {
+  Activity,
   Ban,
+  BarChart3,
   Crown,
   Flame,
   GitBranch,
@@ -9,8 +11,6 @@ import {
   TrendingUp,
   Users,
   Zap,
-  BarChart3,
-  Activity,
 } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import TopTable from "@/components/TopTable";
@@ -19,27 +19,26 @@ import ActivityChart from "@/components/ActivityChart";
 import DemoBanner from "@/components/DemoBanner";
 import GlassIcon from "@/components/GlassIcon";
 import LightningArc from "@/components/LightningArc";
-import {
-  DEMO_ACTIVITY,
-  DEMO_HEROES,
-  DEMO_META,
-  DEMO_TRENDS,
-  MIN_RELIABLE_MATCHES,
-} from "@/lib/demo-data";
+import { getSnapshot } from "@/lib/data";
+import { DEMO_ACTIVITY, DEMO_TRENDS, MIN_RELIABLE_MATCHES } from "@/lib/demo-data";
 import { fmt, pct } from "@/lib/format";
 
-export default function DashboardPage() {
-  const heroes = DEMO_HEROES;
+export const revalidate = 3600;
+
+export default async function DashboardPage() {
+  const snap = await getSnapshot();
+  const { heroes, meta } = snap;
+  const live = snap.mode === "live";
 
   const byPick = [...heroes].sort((a, b) => b.pick - a.pick);
   const byBan = [...heroes].sort((a, b) => b.ban - a.ban);
-  const byWin = heroes
-    .filter((h) => h.matches >= MIN_RELIABLE_MATCHES)
-    .sort((a, b) => b.win - a.win);
-
+  const byWin = heroes.filter((h) => h.matches >= MIN_RELIABLE_MATCHES).sort((a, b) => b.win - a.win);
   const topPick = byPick[0];
-  const topWin = byWin[0];
+  const topWin = byWin[0] ?? byPick[0];
   const topBan = byBan[0];
+  const topPro = [...heroes]
+    .filter((h) => (h.proPick ?? 0) > 0)
+    .sort((a, b) => (b.proPick ?? 0) - (a.proPick ?? 0))[0];
 
   const activity = DEMO_ACTIVITY.map((matches, i) => ({ day: fmt(i + 1), matches }));
 
@@ -53,11 +52,11 @@ export default function DashboardPage() {
             <div>
               <h1 className="text-gradient neon text-4xl font-black tracking-tight md:text-5xl">داشبورد</h1>
               <p className="mt-2 text-sm text-nexus-muted">
-                بازه زمانی: {DEMO_META.timeRange}، حجم نمونه: {fmt(DEMO_META.totalMatches)} مسابقه
+                بازه زمانی: {meta.timeRange}، حجم نمونه: {fmt(meta.totalMatches)} مسابقه
               </p>
             </div>
           </div>
-          <DemoBanner />
+          <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
           <div className="energy-line" />
         </div>
       </section>
@@ -65,9 +64,15 @@ export default function DashboardPage() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold">آمار کلی</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="کل مسابقات" value={fmt(DEMO_META.totalMatches)} icon={Swords} tone="red" />
-          <StatCard label="کل بازیکنان" value={fmt(DEMO_META.totalPlayers)} icon={Users} tone="violet" />
-          <StatCard label="پچ فعلی" value={DEMO_META.patch} hint="نیازمند اتصال به API" icon={GitBranch} tone="cyan" />
+          <StatCard label="کل مسابقات" value={fmt(meta.totalMatches)} icon={Swords} tone="red" />
+          <StatCard
+            label="کل بازیکنان"
+            value={meta.totalPlayers === null ? "—" : fmt(meta.totalPlayers)}
+            hint={meta.totalPlayers === null ? "از این منبع در دسترس نیست" : undefined}
+            icon={Users}
+            tone="violet"
+          />
+          <StatCard label="پچ فعلی" value={meta.patch} hint="نیازمند منبع پچ" icon={GitBranch} tone="cyan" />
           <StatCard
             label="پرطرفدارترین قهرمان"
             value={topPick.name}
@@ -91,8 +96,8 @@ export default function DashboardPage() {
           />
           <StatCard
             label="پرطرفدارترین در حرفه‌ای‌ها"
-            value="—"
-            hint="داده حرفه‌ای هنوز متصل نیست"
+            value={topPro ? topPro.name : "—"}
+            hint={topPro ? `${fmt(topPro.proPick ?? 0)} انتخاب حرفه‌ای` : "داده حرفه‌ای در دسترس نیست"}
             icon={Trophy}
             tone="gold"
           />
@@ -107,76 +112,62 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
-          <TopTable
-            title="پرانتخاب‌ترین‌ها"
-            icon={Flame}
-            tone="red"
-            rows={byPick}
-            metric="pick"
-            note={`حجم نمونه: ${fmt(DEMO_META.totalMatches)} مسابقه، ${DEMO_META.timeRange}`}
-          />
-          <TopTable
-            title="بیشترین نرخ برد"
-            icon={Crown}
-            tone="gold"
-            rows={byWin}
-            metric="win"
-            note={`فقط قهرمان‌های با حداقل ${fmt(MIN_RELIABLE_MATCHES)} بازی، ${DEMO_META.timeRange}`}
-          />
-          <TopTable
-            title="بیشترین بن"
-            icon={Ban}
-            tone="violet"
-            rows={byBan}
-            metric="ban"
-            note={`حجم نمونه: ${fmt(DEMO_META.totalMatches)} مسابقه، ${DEMO_META.timeRange}`}
-          />
+          <TopTable title="پرانتخاب‌ترین‌ها" icon={Flame} tone="red" rows={byPick} metric="pick"
+            note={`حجم نمونه: ${fmt(meta.totalMatches)} مسابقه، ${meta.timeRange}`} />
+          <TopTable title="بیشترین نرخ برد" icon={Crown} tone="gold" rows={byWin} metric="win"
+            note={`فقط قهرمان‌های با حداقل ${fmt(MIN_RELIABLE_MATCHES)} بازی، ${meta.timeRange}`} />
+          <TopTable title="بیشترین بن" icon={Ban} tone="violet" rows={byBan} metric="ban"
+            note={live ? "نرخ بن از مسابقات حرفه‌ای محاسبه شده است" : `حجم نمونه: ${fmt(meta.totalMatches)} مسابقه`} />
         </div>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-3">
-        <div className="electric glass space-y-5 rounded-2xl p-5 md:p-6 lg:col-span-2">
-          <div className="flex items-center gap-3">
-            <GlassIcon icon={Activity} tone="red" size="sm" />
-            <div>
-              <h2 className="text-lg font-bold">فعالیت مسابقات در ۱۴ روز اخیر</h2>
-              <p className="text-sm text-nexus-muted">تعداد مسابقات تحلیل‌شده در هر روز (نمایشی)</p>
+      {live ? (
+        <section className="glass rounded-2xl p-6 text-sm leading-7 text-nexus-muted">
+          نمودار فعالیت روزانه و تغییر محبوبیت نیازمند ذخیرهٔ تاریخچه‌ی روزانه است. OpenDota در یک درخواست
+          فقط وضعیت فعلی را می‌دهد، پس این بخش‌ها بعد از راه‌اندازی ذخیرهٔ تاریخچه فعال می‌شوند و تا آن زمان
+          داده‌ای ساخته نمی‌شود.
+        </section>
+      ) : (
+        <section className="grid gap-4 lg:grid-cols-3">
+          <div className="electric glass space-y-5 rounded-2xl p-5 md:p-6 lg:col-span-2">
+            <div className="flex items-center gap-3">
+              <GlassIcon icon={Activity} tone="red" size="sm" />
+              <div>
+                <h2 className="text-lg font-bold">فعالیت مسابقات در ۱۴ روز اخیر</h2>
+                <p className="text-sm text-nexus-muted">تعداد مسابقات تحلیل‌شده در هر روز (نمایشی)</p>
+              </div>
             </div>
+            <ActivityChart data={activity} />
           </div>
-          <ActivityChart data={activity} />
-        </div>
-
-        <div className="electric glass rounded-2xl p-5 md:p-6">
-          <div className="mb-5 flex items-center gap-3">
-            <GlassIcon icon={TrendingUp} tone="cyan" size="sm" />
-            <div>
-              <h2 className="text-lg font-bold">تغییر محبوبیت</h2>
-              <p className="text-sm text-nexus-muted">نسبت به دورهٔ قبل (نمایشی)</p>
+          <div className="electric glass rounded-2xl p-5 md:p-6">
+            <div className="mb-5 flex items-center gap-3">
+              <GlassIcon icon={TrendingUp} tone="cyan" size="sm" />
+              <div>
+                <h2 className="text-lg font-bold">تغییر محبوبیت</h2>
+                <p className="text-sm text-nexus-muted">نسبت به دورهٔ قبل (نمایشی)</p>
+              </div>
             </div>
+            <ul className="space-y-1">
+              {DEMO_TRENDS.map((t) => {
+                const up = t.change > 0;
+                const Icon = up ? TrendingUp : TrendingDown;
+                return (
+                  <li key={t.name} className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.04]">
+                    <span className="flex items-center gap-2 text-sm" dir="ltr">
+                      <Icon size={14} className={up ? "text-emerald-300" : "text-rose-400"} />
+                      {t.name}
+                    </span>
+                    <span className={`font-bold tabular-nums ${up ? "text-emerald-300" : "text-rose-400"}`}>
+                      {up ? "+" : ""}
+                      {t.change.toLocaleString("fa-IR", { maximumFractionDigits: 1 })}٪
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <ul className="space-y-1">
-            {DEMO_TRENDS.map((t) => {
-              const up = t.change > 0;
-              const Icon = up ? TrendingUp : TrendingDown;
-              return (
-                <li
-                  key={t.name}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.04]"
-                >
-                  <span className="flex items-center gap-2 text-sm" dir="ltr">
-                    <Icon size={14} className={up ? "text-emerald-300" : "text-rose-400"} />
-                    {t.name}
-                  </span>
-                  <span className={`font-bold tabular-nums ${up ? "text-emerald-300" : "text-rose-400"}`}>
-                    {up ? "+" : ""}
-                    {t.change.toLocaleString("fa-IR", { maximumFractionDigits: 1 })}٪
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="electric glass space-y-5 rounded-2xl p-5 md:p-7">
         <div className="flex items-center gap-3">

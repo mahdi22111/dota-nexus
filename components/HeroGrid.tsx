@@ -9,8 +9,8 @@ import type { Attr, HeroStat } from "@/lib/demo-data";
 import { ATTACK_LABEL, ATTR_LABEL, heroSlug } from "@/lib/demo-data";
 import { fmt, pct } from "@/lib/format";
 
-const ATTR_TONE: Record<Attr, Tone> = { str: "red", agi: "cyan", int: "violet" };
-const ATTRS: ("all" | Attr)[] = ["all", "str", "agi", "int"];
+const ATTR_TONE: Record<Attr, Tone> = { str: "red", agi: "cyan", int: "violet", uni: "gold" };
+const ATTRS: ("all" | Attr)[] = ["all", "str", "agi", "int", "uni"];
 
 export default function HeroGrid({ heroes }: { heroes: HeroStat[] }) {
   const [query, setQuery] = useState("");

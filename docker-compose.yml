@@ -8,6 +8,8 @@ services:
       - "127.0.0.1:3000:3000"
     environment:
       - NODE_ENV=production
+      # کلید اختیاری OpenDota از فایل .env خوانده می‌شود (در گیت نگه داشته نمی‌شود)
+      - OPENDOTA_API_KEY=${OPENDOTA_API_KEY:-}
     logging:
       driver: json-file
       options:

@@ -3,7 +3,7 @@
  * در مرحلهٔ ۳ این فایل با لایهٔ داده‌ای که به OpenDota متصل است جایگزین می‌شود.
  */
 
-export type Attr = "str" | "agi" | "int";
+export type Attr = "str" | "agi" | "int" | "uni";
 export type AttackType = "melee" | "ranged";
 
 export type HeroStat = {
@@ -14,9 +14,10 @@ export type HeroStat = {
   win: number; // نرخ برد (٪)
   ban: number; // نرخ بن (٪)
   matches: number; // تعداد مسابقات (حجم نمونه)
+  proPick?: number; // تعداد انتخاب در مسابقات حرفه‌ای (اختیاری)
 };
 
-export const ATTR_LABEL: Record<Attr, string> = { str: "قدرت", agi: "چابکی", int: "هوش" };
+export const ATTR_LABEL: Record<Attr, string> = { str: "قدرت", agi: "چابکی", int: "هوش", uni: "یونیورسال" };
 export const ATTACK_LABEL: Record<AttackType, string> = { melee: "نزدیک", ranged: "دوربرد" };
 
 export const MIN_RELIABLE_MATCHES = 10000;

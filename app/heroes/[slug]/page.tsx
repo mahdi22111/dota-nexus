@@ -6,18 +6,19 @@ import StatCard from "@/components/StatCard";
 import EmptyState from "@/components/EmptyState";
 import SampleNote from "@/components/SampleNote";
 import DemoBanner from "@/components/DemoBanner";
-import { DEMO_HEROES, ATTACK_LABEL, ATTR_LABEL, MIN_RELIABLE_MATCHES, findHeroBySlug, heroSlug } from "@/lib/demo-data";
+import { getSnapshot } from "@/lib/data";
+import { ATTACK_LABEL, ATTR_LABEL, MIN_RELIABLE_MATCHES, heroSlug } from "@/lib/demo-data";
 import { fmt, pct } from "@/lib/format";
 
-export function generateStaticParams() {
-  return DEMO_HEROES.map((h) => ({ slug: heroSlug(h.name) }));
-}
+export const revalidate = 3600;
 
-export default function HeroDetailPage({ params }: { params: { slug: string } }) {
-  const hero = findHeroBySlug(params.slug);
+export default async function HeroDetailPage({ params }: { params: { slug: string } }) {
+  const snap = await getSnapshot();
+  const hero = snap.heroes.find((h) => heroSlug(h.name) === params.slug);
   if (!hero) notFound();
 
   const reliable = hero.matches >= MIN_RELIABLE_MATCHES;
+  const tone = hero.attr === "str" ? "red" : hero.attr === "agi" ? "cyan" : hero.attr === "int" ? "violet" : "gold";
 
   return (
     <div className="space-y-8">
@@ -27,22 +28,16 @@ export default function HeroDetailPage({ params }: { params: { slug: string } })
 
       <PageHeader
         icon={Swords}
-        tone={hero.attr === "str" ? "red" : hero.attr === "agi" ? "cyan" : "violet"}
+        tone={tone}
         title={hero.name}
         description={`${ATTR_LABEL[hero.attr]}، حمله ${ATTACK_LABEL[hero.attack]}`}
       >
-        <DemoBanner />
+        <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
       </PageHeader>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="نرخ انتخاب" value={pct(hero.pick)} icon={Target} tone="red" />
-        <StatCard
-          label="نرخ برد"
-          value={pct(hero.win)}
-          hint={`${fmt(hero.matches)} بازی`}
-          icon={Crown}
-          tone="gold"
-        />
+        <StatCard label="نرخ برد" value={pct(hero.win)} hint={`${fmt(hero.matches)} بازی`} icon={Crown} tone="gold" />
         <StatCard label="نرخ بن" value={pct(hero.ban)} icon={Ban} tone="violet" />
         <StatCard label="تعداد مسابقات" value={fmt(hero.matches)} icon={Swords} tone="cyan" />
       </section>
@@ -62,8 +57,8 @@ export default function HeroDetailPage({ params }: { params: { slug: string } })
       <EmptyState
         icon={Target}
         tone="gold"
-        title="تحلیل‌های عمیق‌تر هنوز متصل نیستند"
-        body="این بخش‌ها به داده‌ی مسابقات واقعی نیاز دارند و پس از اتصال به OpenDota فعال می‌شوند. تا آن زمان چیزی ساخته یا تخمین زده نمی‌شود."
+        title="تحلیل‌های عمیق‌تر هنوز فعال نیستند"
+        body="این بخش‌ها به داده‌ی مسابقات تک‌تک نیاز دارند. OpenDota در endpoint فعلی این اطلاعات را جمع‌بندی‌شده می‌دهد، پس تا اضافه شدن منبع جدید، چیزی ساخته یا تخمین زده نمی‌شود."
         items={[
           "نرخ برد بر اساس رده‌ی رتبه‌بندی",
           "عملکرد بر اساس موقعیت (پوزیشن ۱ تا ۵)",

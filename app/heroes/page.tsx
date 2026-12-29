@@ -1,21 +1,24 @@
-import { Swords } from "lucide-react";
+import { Shield } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import HeroGrid from "@/components/HeroGrid";
 import DemoBanner from "@/components/DemoBanner";
-import { DEMO_HEROES } from "@/lib/demo-data";
+import { getSnapshot } from "@/lib/data";
 
-export default function HeroesPage() {
+export const revalidate = 3600;
+
+export default async function HeroesPage() {
+  const snap = await getSnapshot();
   return (
     <div className="space-y-8">
       <PageHeader
-        icon={Swords}
+        icon={Shield}
         tone="red"
         title="قهرمان‌ها"
         description="فهرست قهرمان‌ها بر اساس ویژگی اصلی و برد. برای دیدن جزئیات هر قهرمان روی کارت آن کلیک کنید."
       >
-        <DemoBanner />
+        <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
       </PageHeader>
-      <HeroGrid heroes={DEMO_HEROES} />
+      <HeroGrid heroes={snap.heroes} />
     </div>
   );
 }
