@@ -19,21 +19,21 @@ export default function HeroPickChart({ data }: { data: HeroStat[] }) {
     <div className="h-72 w-full" dir="ltr">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={sorted} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-          <CartesianGrid stroke="#26262f" vertical={false} />
+          <CartesianGrid stroke="#3d2028" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: "#8b8b99", fontSize: 11 }}
+            tick={{ fill: "#c3a3a9", fontSize: 11 }}
             interval={0}
             angle={-25}
             textAnchor="end"
             height={64}
           />
-          <YAxis tick={{ fill: "#8b8b99", fontSize: 11 }} unit="%" />
+          <YAxis tick={{ fill: "#c3a3a9", fontSize: 11 }} unit="%" />
           <Tooltip
             cursor={{ fill: "rgba(56,189,248,0.06)" }}
             contentStyle={{
-              background: "#121217",
-              border: "1px solid #26262f",
+              background: "#190e12",
+              border: "1px solid #3d2028",
               borderRadius: 8,
               color: "#e8e8ee",
             }}
@@ -41,7 +41,7 @@ export default function HeroPickChart({ data }: { data: HeroStat[] }) {
           />
           <Bar dataKey="pick" radius={[4, 4, 0, 0]}>
             {sorted.map((h, i) => (
-              <Cell key={h.name} fill={i < 3 ? "#e0393e" : "#c9ccd6"} />
+              <Cell key={h.name} fill={i < 3 ? "#ff3b47" : "#ff9a7a"} />
             ))}
           </Bar>
         </BarChart>

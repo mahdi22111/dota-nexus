@@ -19,6 +19,8 @@ export default function Motion() {
       const b = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - b.left}px`);
       card.style.setProperty("--my", `${e.clientY - b.top}px`);
+      card.style.setProperty("--rx", `${(0.5 - (e.clientY - b.top) / b.height) * 7}deg`);
+      card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - 0.5) * 7}deg`);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

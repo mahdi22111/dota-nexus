@@ -4,10 +4,10 @@ import type { LucideIcon } from "lucide-react";
 export type Tone = "red" | "violet" | "cyan" | "gold";
 
 const TONES: Record<Tone, string> = {
-  red: "224 57 62",
-  violet: "201 204 214",
-  cyan: "201 204 214",
-  gold: "201 204 214",
+  red: "255 59 71",
+  violet: "255 138 110",
+  cyan: "255 138 110",
+  gold: "255 138 110",
 };
 
 const BOX = { sm: "h-9 w-9", md: "h-11 w-11", lg: "h-14 w-14" };

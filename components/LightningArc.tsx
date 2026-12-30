@@ -3,9 +3,9 @@ export default function LightningArc({ className = "" }: { className?: string })
     <svg viewBox="0 0 320 120" fill="none" aria-hidden className={`pointer-events-none ${className}`}>
       <defs>
         <linearGradient id="bolt-grad" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#e0393e" stopOpacity="0" />
+          <stop offset="0" stopColor="#ff3b47" stopOpacity="0" />
           <stop offset="0.5" stopColor="#ff7a7d" />
-          <stop offset="1" stopColor="#c9ccd6" />
+          <stop offset="1" stopColor="#ff9a7a" />
         </linearGradient>
         <filter id="bolt-glow" x="-20%" y="-50%" width="140%" height="200%">
           <feGaussianBlur stdDeviation="3" result="blur" />

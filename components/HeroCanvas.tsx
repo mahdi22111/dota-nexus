@@ -4,20 +4,36 @@ import { useEffect, useRef } from "react";
 const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 const FS = `precision mediump float;
 uniform vec2 r,m;uniform float t,s;
+mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.1;a*=.5;}return v;}
+vec3 spin(vec3 p){p.xz*=rot(t*.5+m.x*3.+s*4.);p.xy*=rot(.18*sin(t*.7)+(m.y-.5)*.6);return p;}
+float map(vec3 p){p=spin(p);p.y*=.62;return (abs(p.x)+abs(p.y)+abs(p.z)-.72)*.5;}
 void main(){
- vec2 uv=gl_FragCoord.xy/r;vec2 p=vec2(uv.x*r.x/r.y,uv.y);
- float g=0.;
- for(int i=0;i<3;i++){float k=float(i);
-  float y=.3+.2*k+(fbm(vec2(p.x*2.5-t*(.3+.1*k),t*.4+k*7.))-.5)*.7+(m.y-.5)*.08+s*.3;
-  g+=.006/(abs(uv.y-y)+.004);}
- g+=.12/(distance(p,vec2(m.x*r.x/r.y,m.y))*6.+1.);
- float fade=1.-smoothstep(.35,.85,uv.x);
- float a=clamp(g*fade,0.,.9);
- gl_FragColor=vec4(vec3(.88,.22,.24)*a+vec3(pow(a,3.)*.4),a);
+ float asp=r.x/r.y;
+ vec2 c=vec2(asp>1.4?.23:.5,.5);
+ vec2 q=(gl_FragCoord.xy/r-c)*vec2(asp,1.)*2.4;
+ q.y-=.05*sin(t*1.3);
+ vec3 ro=vec3(0,0,-3.),rd=normalize(vec3(q,2.6)),p;
+ float d=0.,glow=0.;bool hit=false;
+ for(int i=0;i<48;i++){p=ro+rd*d;float k=map(p);glow+=.012/(.04+abs(k)*4.);
+  if(k<.002){hit=true;break;}d+=k;if(d>6.)break;}
+ vec3 red=vec3(1.,.23,.28),ember=vec3(1.,.62,.36);
+ vec3 col=red*glow*.4;float a=glow*.3;
+ if(hit){vec2 e=vec2(.004,0);
+  vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
+  float l=max(dot(n,normalize(vec3(.5,.7,-.6))),0.),f=pow(1.-max(dot(n,-rd),0.),2.);
+  float v=.5+.5*sin(spin(p).y*14.-t*3.);
+  col=vec3(.16,.01,.04)+red*l*.8+ember*f*1.1+ember*pow(v,8.)*.5+pow(l,20.);a=1.;}
+ for(int i=0;i<2;i++){float k=float(i);vec2 o=rot(k*1.2-.5)*q;o.y*=3.2+k;
+  float ring=.006/(abs(length(o)-1.25-.2*k)+.006);
+  float run=.35+.65*pow(.5+.5*sin(atan(o.y,o.x)-t*(1.5+k)),4.);
+  if(!hit||o.y<0.){col+=mix(red,ember,k)*ring*run;a+=ring*run;}}
+ for(int i=0;i<2;i++){vec2 g=q*(7.+float(i)*6.);g.y-=t*(.8+float(i)*.5);
+  vec2 id=floor(g),f=fract(g)-.5;
+  float sp=step(.93,h(id+float(i)*9.))*smoothstep(.12,0.,length(f))*smoothstep(1.9,.4,length(q));
+  col+=ember*sp;a+=sp;}
+ float dim=asp>1.4?1.:.35;
+ gl_FragColor=vec4(min(col,1.)*dim,clamp(a,0.,1.)*dim);
 }`;
 
 export default function HeroCanvas() {

@@ -13,6 +13,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import Link from "next/link";
 import StatCard from "@/components/StatCard";
 import TopTable from "@/components/TopTable";
 import HeroPickChart from "@/components/HeroPickChart";
@@ -45,7 +46,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-10">
-      <section className="electric glass relative overflow-hidden flex min-h-[22rem] items-center rounded-3xl p-7 md:p-12">
+      <section className="electric glass relative overflow-hidden flex min-h-[30rem] items-center rounded-3xl p-7 md:p-12">
         <HeroCanvas />
         <div className="hero-copy relative max-w-2xl space-y-5">
           <div className="flex items-center gap-4">
@@ -58,7 +59,10 @@ export default async function DashboardPage() {
             </div>
           </div>
           <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
-          <div className="energy-line" />
+          <div className="flex flex-wrap gap-3">
+            <Link href="/meta" className="cta rounded-xl px-5 py-2.5 font-bold text-white">دیدن متای بازی</Link>
+            <Link href="/compare" className="glass rounded-xl px-5 py-2.5 font-bold">مقایسه قهرمان‌ها</Link>
+          </div>
         </div>
       </section>
 
