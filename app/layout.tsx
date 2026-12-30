@@ -3,6 +3,7 @@ import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import Ambient from "@/components/Ambient";
 import Sidebar from "@/components/Sidebar";
+import Motion from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const vazir = Vazirmatn({
@@ -62,9 +63,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans text-nexus-text antialiased min-h-screen">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Ambient />
+        <Motion />
         <div className="flex min-h-screen flex-col md:flex-row">
           <Sidebar />
-          <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
+          <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-10">
+            <div className="mx-auto max-w-7xl">{children}</div>
+          </main>
         </div>
       </body>
     </html>

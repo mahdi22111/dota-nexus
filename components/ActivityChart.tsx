@@ -20,7 +20,7 @@ export default function ActivityChart({ data }: { data: { day: string; matches: 
             contentStyle={{ background: "#121217", border: "1px solid #26262f", borderRadius: 8, color: "#e8e8ee" }}
             formatter={(value) => [Number(value).toLocaleString("fa-IR"), "مسابقه"]}
           />
-          <Area type="monotone" dataKey="matches" stroke="#f472b6" strokeWidth={2.5} fill="url(#activity-fill)" />
+          <Area type="monotone" dataKey="matches" stroke="#ff7a7d" strokeWidth={2.5} fill="url(#activity-fill)" />
         </AreaChart>
       </ResponsiveContainer>
     </div>

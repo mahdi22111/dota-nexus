@@ -19,7 +19,7 @@ import HeroPickChart from "@/components/HeroPickChart";
 import ActivityChart from "@/components/ActivityChart";
 import DemoBanner from "@/components/DemoBanner";
 import GlassIcon from "@/components/GlassIcon";
-import LightningArc from "@/components/LightningArc";
+import HeroCanvas from "@/components/HeroCanvas";
 import { getSnapshot } from "@/lib/data";
 import { DEMO_ACTIVITY, DEMO_TRENDS, MIN_RELIABLE_MATCHES } from "@/lib/demo-data";
 import { fmt, pct } from "@/lib/format";
@@ -45,13 +45,13 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-10">
-      <section className="electric glass relative overflow-hidden rounded-3xl p-7 md:p-10">
-        <LightningArc className="absolute -bottom-4 -left-16 h-44 w-[420px] opacity-80 md:left-auto md:right-0" />
-        <div className="relative max-w-2xl space-y-5">
+      <section className="electric glass relative overflow-hidden flex min-h-[22rem] items-center rounded-3xl p-7 md:p-12">
+        <HeroCanvas />
+        <div className="hero-copy relative max-w-2xl space-y-5">
           <div className="flex items-center gap-4">
             <GlassIcon icon={Zap} tone="gold" size="lg" />
             <div>
-              <h1 className="text-gradient neon text-4xl font-black tracking-tight md:text-5xl">داشبورد</h1>
+              <h1 className="text-gradient neon text-5xl font-black tracking-tight">داشبورد</h1>
               <p className="mt-2 text-sm text-nexus-muted">
                 بازه زمانی: {meta.timeRange}، حجم نمونه: {fmt(meta.totalMatches)} مسابقه
               </p>
@@ -64,7 +64,7 @@ export default async function DashboardPage() {
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold">آمار کلی</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="bento">
           <StatCard label="کل مسابقات" value={fmt(meta.totalMatches)} icon={Swords} tone="red" />
           <StatCard
             label="کل بازیکنان"
@@ -112,7 +112,7 @@ export default async function DashboardPage() {
             نرخ برد فقط برای قهرمان‌هایی نشان داده می‌شود که حداقل {fmt(MIN_RELIABLE_MATCHES)} بازی دارند.
           </p>
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-12 gap-4 [&>*]:col-span-12 lg:[&>*]:col-span-4">
           <TopTable title="پرانتخاب‌ترین‌ها" icon={Flame} tone="red" rows={byPick} metric="pick"
             note={`حجم نمونه: ${fmt(meta.totalMatches)} مسابقه، ${meta.timeRange}`} />
           <TopTable title="بیشترین نرخ برد" icon={Crown} tone="gold" rows={byWin} metric="win"
@@ -129,8 +129,8 @@ export default async function DashboardPage() {
           داده‌ای ساخته نمی‌شود.
         </section>
       ) : (
-        <section className="grid gap-4 lg:grid-cols-3">
-          <div className="electric glass space-y-5 rounded-2xl p-5 md:p-6 lg:col-span-2">
+        <section className="grid grid-cols-12 gap-4 [&>*]:col-span-12 lg:[&>*]:col-span-4">
+          <div className="electric glass space-y-5 rounded-2xl p-5 md:p-6 lg:!col-span-8">
             <div className="flex items-center gap-3">
               <GlassIcon icon={Activity} tone="red" size="sm" />
               <div>
@@ -140,7 +140,7 @@ export default async function DashboardPage() {
             </div>
             <ActivityChart data={activity} />
           </div>
-          <div className="electric glass rounded-2xl p-5 md:p-6">
+          <div className="electric glass rounded-2xl p-5 md:p-6 lg:!col-span-4">
             <div className="mb-5 flex items-center gap-3">
               <GlassIcon icon={TrendingUp} tone="cyan" size="sm" />
               <div>
@@ -155,10 +155,10 @@ export default async function DashboardPage() {
                 return (
                   <li key={t.name} className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.04]">
                     <span className="flex items-center gap-2 text-sm" dir="ltr">
-                      <Icon size={14} className={up ? "text-emerald-300" : "text-rose-400"} />
+                      <Icon size={14} className={up ? "text-nexus-text" : "text-nexus-red"} />
                       {t.name}
                     </span>
-                    <span className={`font-bold tabular-nums ${up ? "text-emerald-300" : "text-rose-400"}`}>
+                    <span className={`font-bold tabular-nums ${up ? "text-nexus-text" : "text-nexus-red"}`}>
                       {up ? "+" : ""}
                       {t.change.toLocaleString("fa-IR", { maximumFractionDigits: 1 })}٪
                     </span>

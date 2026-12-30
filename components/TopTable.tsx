@@ -13,9 +13,9 @@ type Props = {
 };
 
 const MEDAL = [
-  "from-yellow-200 to-amber-600 text-black",
+  "from-nexus-red to-red-800 text-white",
   "from-slate-100 to-slate-400 text-black",
-  "from-orange-300 to-orange-700 text-black",
+  "from-slate-400 to-slate-600 text-black",
 ];
 
 export default function TopTable({ title, icon, tone, rows, metric, note }: Props) {

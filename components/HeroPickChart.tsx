@@ -41,7 +41,7 @@ export default function HeroPickChart({ data }: { data: HeroStat[] }) {
           />
           <Bar dataKey="pick" radius={[4, 4, 0, 0]}>
             {sorted.map((h, i) => (
-              <Cell key={h.name} fill={i < 3 ? "#e0393e" : "#38bdf8"} />
+              <Cell key={h.name} fill={i < 3 ? "#e0393e" : "#c9ccd6"} />
             ))}
           </Bar>
         </BarChart>

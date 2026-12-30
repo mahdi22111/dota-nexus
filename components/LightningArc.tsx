@@ -4,8 +4,8 @@ export default function LightningArc({ className = "" }: { className?: string })
       <defs>
         <linearGradient id="bolt-grad" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="#e0393e" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#f472b6" />
-          <stop offset="1" stopColor="#38bdf8" />
+          <stop offset="0.5" stopColor="#ff7a7d" />
+          <stop offset="1" stopColor="#c9ccd6" />
         </linearGradient>
         <filter id="bolt-glow" x="-20%" y="-50%" width="140%" height="200%">
           <feGaussianBlur stdDeviation="3" result="blur" />
