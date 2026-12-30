@@ -19,8 +19,8 @@ export type HeroStat = {
   proPick?: number; // تعداد انتخاب در مسابقات حرفه‌ای (اختیاری)
 };
 
-export const ATTR_LABEL: Record<Attr, string> = { str: "قدرت", agi: "چابکی", int: "هوش", uni: "یونیورسال" };
-export const ATTACK_LABEL: Record<AttackType, string> = { melee: "نزدیک", ranged: "دوربرد" };
+export const ATTR_LABEL: Record<Attr, string> = { str: "Strength", agi: "Agility", int: "Intelligence", uni: "Universal" };
+export const ATTACK_LABEL: Record<AttackType, string> = { melee: "Melee", ranged: "Ranged" };
 
 export const MIN_RELIABLE_MATCHES = 10000;
 

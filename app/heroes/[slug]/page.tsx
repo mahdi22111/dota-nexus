@@ -1,3 +1,4 @@
+import { heroImg } from "@/lib/heroImg";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -31,10 +32,12 @@ export default async function HeroDetailPage({ params }: { params: { slug: strin
         icon={Swords}
         tone={tone}
         title={hero.name}
-        description={`${ATTR_LABEL[hero.attr]}، حمله ${ATTACK_LABEL[hero.attack]}`}
+        description={`${ATTR_LABEL[hero.attr]}، ${ATTACK_LABEL[hero.attack]}`}
       >
         <DemoBanner mode={snap.mode} fetchedAt={snap.fetchedAt} error={snap.error} />
       </PageHeader>
+
+      <img src={heroImg(hero)} alt={hero.name} width={384} height={216} className="rounded-2xl border border-white/10" />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="نرخ انتخاب" value={pct(hero.pick)} icon={Target} tone="red" />

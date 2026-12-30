@@ -19,6 +19,7 @@ const matchPlayer = z.object({
   isRadiant: z.boolean(), hero_id: n, personaname: z.string().nullish(), account_id: z.number().nullish(),
   kills: n, deaths: n, assists: n, gold_per_min: n, xp_per_min: n, last_hits: n, denies: n,
   net_worth: n, hero_damage: n, tower_damage: n, hero_healing: n,
+  benchmarks: z.record(z.object({ pct: z.number().nullish() })).nullish().catch(null),
   item_0: n, item_1: n, item_2: n, item_3: n, item_4: n, item_5: n,
 });
 export type MatchPlayer = z.infer<typeof matchPlayer>;

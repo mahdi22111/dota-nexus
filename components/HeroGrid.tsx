@@ -1,5 +1,5 @@
 "use client";
-
+import { heroImg } from "@/lib/heroImg";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, Swords } from "lucide-react";
@@ -63,6 +63,7 @@ export default function HeroGrid({ heroes }: { heroes: HeroStat[] }) {
               href={`/heroes/${heroSlug(h.name)}`}
               className="electric glass group rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
             >
+              <img src={heroImg(h)} alt={h.name} loading="lazy" className="mb-4 aspect-video w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="flex items-start justify-between gap-3">
                 <GlassIcon icon={Swords} tone={ATTR_TONE[h.attr]} />
                 <SampleNote matches={h.matches} />

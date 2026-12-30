@@ -1,5 +1,5 @@
 "use client";
-
+import { heroImg } from "@/lib/heroImg";
 import { useState } from "react";
 import type { HeroStat } from "@/lib/demo-data";
 import { MIN_RELIABLE_MATCHES } from "@/lib/demo-data";
@@ -69,6 +69,7 @@ export default function CompareView({ heroes }: { heroes: HeroStat[] }) {
               {selected.map((h, i) => (
                 <div key={h.name} className="flex items-center gap-2">
                   <span className={`h-2.5 w-2.5 rounded-full ${BAR[i]}`} />
+                  <img src={heroImg(h)} alt="" width={64} height={36} className="rounded-md" />
                   <span className="text-sm font-medium" dir="ltr">
                     {h.name}
                   </span>

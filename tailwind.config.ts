@@ -6,15 +6,15 @@ const config: Config = {
     extend: {
       colors: {
         nexus: {
-          bg: "#0d0709",
-          surface: "#190e12",
-          raised: "#24141a",
-          border: "#3d2028",
-          text: "#fff3f1",
-          muted: "#c3a3a9",
-          red: "#ff3b47",
-          purple: "#c94f68",
-          blue: "#ff9a7a",
+          bg: "#0b0d12",
+          surface: "#12151d",
+          raised: "#1a1e29",
+          border: "#272c3a",
+          text: "#eef0f6",
+          muted: "#969db0",
+          red: "#e5484d",
+          purple: "#7c86a2",
+          blue: "#e8b85c",
         },
       },
       // مقیاس تایپ با نسبت ۱.۲۵

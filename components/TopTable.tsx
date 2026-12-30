@@ -1,3 +1,4 @@
+import { heroImg } from "@/lib/heroImg";
 import type { LucideIcon } from "lucide-react";
 import type { HeroStat } from "@/lib/demo-data";
 import { fmt, pct } from "@/lib/format";
@@ -42,6 +43,8 @@ export default function TopTable({ title, icon, tone, rows, metric, note }: Prop
             >
               {fmt(i + 1)}
             </span>
+
+            <img src={heroImg(h)} alt="" width={56} height={32} loading="lazy" className="shrink-0 rounded-md" />
 
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium" dir="ltr">

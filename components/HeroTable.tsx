@@ -1,4 +1,5 @@
 "use client";
+import { heroImg } from "@/lib/heroImg";
 import { useState } from "react";
 import Link from "next/link";
 import { MIN_RELIABLE_MATCHES, heroSlug, type HeroStat } from "@/lib/demo-data";
@@ -61,7 +62,7 @@ export default function HeroTable({ heroes }: { heroes: HeroStat[] }) {
                 <tr key={h.name} className="border-b border-nexus-border/50 hover:bg-white/[0.04]">
                   <td className="px-4 py-2" dir="ltr">
                     <Link href={`/heroes/${heroSlug(h.name)}`} className="flex items-center gap-3 font-medium">
-                      {h.img && <img src={h.img} alt="" loading="lazy" width={64} height={36} className="rounded-md" />}
+                      {<img src={heroImg(h)} alt="" loading="lazy" width={64} height={36} className="rounded-md" />}
                       {h.name}
                     </Link>
                   </td>

@@ -3,6 +3,7 @@ import { Tv } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import LookupForm from "@/components/LookupForm";
+import Improve from "@/components/Improve";
 import AdvChart from "@/components/AdvChart";
 import { getMatch, getRefs } from "@/lib/data/lookup";
 import { fmt, fmtDate } from "@/lib/format";
@@ -67,6 +68,13 @@ export default async function MatchesPage({ searchParams }: { searchParams: { id
             </table>
           </div>
         ))}
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold">Match Improvement</h2>
+          <p className="text-sm text-nexus-muted">
+            درصدها رتبهٔ بازیکن نسبت به بازی‌های دیگر با همان hero است (benchmark از OpenDota). پیشنهادها راهنمای کلی‌اند، نه تحلیل replay. روی hero خودتان بزنید.
+          </p>
+          {m.players.map((p, i) => <Improve key={i} player={p} hero={refs.hero.get(p.hero_id)?.name ?? String(p.hero_id)} duration={m.duration} />)}
+        </section>
       </div>
     );
   }

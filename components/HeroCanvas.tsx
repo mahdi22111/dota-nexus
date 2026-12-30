@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 const FS = `precision mediump float;
-uniform vec2 r,m;uniform float t,s;
+uniform vec2 r,m;uniform float t,s,o;
 mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec3 spin(vec3 p){p.xz*=rot(t*.5+m.x*3.+s*4.);p.xy*=rot(.18*sin(t*.7)+(m.y-.5)*.6);return p;}
@@ -18,7 +18,7 @@ void main(){
  for(int i=0;i<48;i++){p=ro+rd*d;float k=map(p);glow+=.012/(.04+abs(k)*4.);
   if(k<.002){hit=true;break;}d+=k;if(d>6.)break;}
  vec3 red=vec3(1.,.23,.28),ember=vec3(1.,.62,.36);
- vec3 col=red*glow*.4;float a=glow*.3;
+ vec3 col=red*glow*(.25+.3*o);float a=glow*(.2+.2*o);
  if(hit){vec2 e=vec2(.004,0);
   vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
   float l=max(dot(n,normalize(vec3(.5,.7,-.6))),0.),f=pow(1.-max(dot(n,-rd),0.),2.);
@@ -60,10 +60,14 @@ export default function HeroCanvas() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (name: string) => gl.getUniformLocation(prog, name);
-    const uR = u("r"), uM = u("m"), uT = u("t"), uS = u("s");
+    const uR = u("r"), uM = u("m"), uT = u("t"), uS = u("s"), uO = u("o");
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mouse = { x: 0.25, y: 0.5 };
+    const rest = { x: 0.25, y: 0.5 };
+    const mouse = { ...rest };
+    const target = { ...rest, o: 0 };
+    let hover = 0;
+    const box = canvas.parentElement!;
     let frame = 0;
     let visible = true;
 
@@ -77,7 +81,11 @@ export default function HeroCanvas() {
         gl.viewport(0, 0, w, h);
       }
       gl.uniform2f(uR, w, h);
+      mouse.x += (target.x - mouse.x) * 0.08;
+      mouse.y += (target.y - mouse.y) * 0.08;
+      hover += (target.o - hover) * 0.08;
       gl.uniform2f(uM, mouse.x, mouse.y);
+      gl.uniform1f(uO, hover);
       gl.uniform1f(uT, ms / 1000);
       gl.uniform1f(uS, Math.min(window.scrollY / 600, 1));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -86,20 +94,26 @@ export default function HeroCanvas() {
 
     const move = (e: PointerEvent) => {
       const b = canvas.getBoundingClientRect();
-      mouse.x = (e.clientX - b.left) / b.width;
-      mouse.y = 1 - (e.clientY - b.top) / b.height;
+      target.x = (e.clientX - b.left) / b.width;
+      target.y = 1 - (e.clientY - b.top) / b.height;
+      target.o = 1;
     };
+    const leave = () => Object.assign(target, rest, { o: 0 });
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && !frame) frame = requestAnimationFrame(draw);
     });
     io.observe(canvas);
-    window.addEventListener("pointermove", move, { passive: true });
+    box.addEventListener("pointermove", move, { passive: true });
+    box.addEventListener("pointerleave", leave);
+    box.addEventListener("pointercancel", leave);
 
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
-      window.removeEventListener("pointermove", move);
+      box.removeEventListener("pointermove", move);
+      box.removeEventListener("pointerleave", leave);
+      box.removeEventListener("pointercancel", leave);
     };
   }, []);
 
