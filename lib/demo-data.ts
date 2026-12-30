@@ -14,6 +14,8 @@ export type HeroStat = {
   win: number; // نرخ برد (٪)
   ban: number; // نرخ بن (٪)
   matches: number; // تعداد مسابقات (حجم نمونه)
+  img?: string;
+  brackets?: [number, number][]; // [تعداد بازی، برد] برای ۸ رده
   proPick?: number; // تعداد انتخاب در مسابقات حرفه‌ای (اختیاری)
 };
 

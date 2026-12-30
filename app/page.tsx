@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { wilson } from "@/lib/stats";
 import StatCard from "@/components/StatCard";
 import TopTable from "@/components/TopTable";
 import HeroPickChart from "@/components/HeroPickChart";
@@ -34,7 +35,7 @@ export default async function DashboardPage() {
 
   const byPick = [...heroes].sort((a, b) => b.pick - a.pick);
   const byBan = [...heroes].sort((a, b) => b.ban - a.ban);
-  const byWin = heroes.filter((h) => h.matches >= MIN_RELIABLE_MATCHES).sort((a, b) => b.win - a.win);
+  const byWin = heroes.filter((h) => h.matches >= MIN_RELIABLE_MATCHES).sort((a, b) => wilson(b.win, b.matches).low - wilson(a.win, a.matches).low);
   const topPick = byPick[0];
   const topWin = byWin[0] ?? byPick[0];
   const topBan = byBan[0];
@@ -77,7 +78,7 @@ export default async function DashboardPage() {
             icon={Users}
             tone="violet"
           />
-          <StatCard label="پچ فعلی" value={meta.patch} hint="نیازمند منبع پچ" icon={GitBranch} tone="cyan" />
+          <StatCard label="پچ فعلی" value={meta.patch} hint="آخرین پچ ثبت‌شده؛ آمار به تفکیک پچ نیست" icon={GitBranch} tone="cyan" />
           <StatCard
             label="پرطرفدارترین قهرمان"
             value={topPick.name}

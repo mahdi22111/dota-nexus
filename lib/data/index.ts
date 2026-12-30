@@ -1,6 +1,7 @@
 import { DEMO_HEROES, DEMO_META, type Attr, type AttackType, type HeroStat } from "@/lib/demo-data";
 import { odFetch, OpenDotaError } from "@/lib/opendota/client";
 import { heroStatsSchema } from "@/lib/opendota/schema";
+import { z } from "zod";
 
 export type Snapshot = {
   mode: "live" | "demo";
@@ -18,6 +19,18 @@ export type Snapshot = {
 
 const BRACKETS = [1, 2, 3, 4, 5, 6, 7, 8];
 const ATTR_MAP: Record<string, Attr> = { str: "str", agi: "agi", int: "int", all: "uni" };
+
+const patchSchema = z.array(z.object({ name: z.string() }));
+
+/** آخرین پچ ثبت‌شده در OpenDota. خطای آن نباید بقیهٔ داده را از کار بیندازد. */
+async function latestPatch() {
+  try {
+    const list = await odFetch("/constants/patch", patchSchema, 21600);
+    return list[list.length - 1]?.name ?? "نامشخص";
+  } catch {
+    return "نامشخص";
+  }
+}
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
@@ -59,6 +72,8 @@ export async function getSnapshot(): Promise<Snapshot> {
           attack: (r.attack_type.toLowerCase() === "ranged" ? "ranged" : "melee") as AttackType,
           publicPick: publicSum(rec, "pick"),
           publicWin: publicSum(rec, "win"),
+          img: typeof rec.img === "string" ? `https://cdn.cloudflare.steamstatic.com${rec.img.replace(/\?$/, "")}` : undefined,
+          brackets: BRACKETS.map((b) => [num(rec[`${b}_pick`]), num(rec[`${b}_win`])] as [number, number]),
           proPick: r.pro_pick,
           proBan: r.pro_ban,
         };
@@ -83,6 +98,8 @@ export async function getSnapshot(): Promise<Snapshot> {
       ban: proMatches ? (r.proBan / proMatches) * 100 : 0,
       matches: r.publicPick,
       proPick: r.proPick,
+      img: r.img,
+      brackets: r.brackets,
     }));
 
     return {
@@ -91,7 +108,7 @@ export async function getSnapshot(): Promise<Snapshot> {
       meta: {
         totalMatches,
         totalPlayers: null,
-        patch: "نامشخص",
+        patch: await latestPatch(),
         timeRange: "داده‌ی جاری OpenDota (بازه‌ی زمانی از سوی منبع)",
         proMatches,
       },
