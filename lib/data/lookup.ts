@@ -6,11 +6,11 @@ const CDN = "https://cdn.cloudflare.steamstatic.com";
 
 export async function getRefs() {
   const [heroes, items] = await Promise.all([
-    odFetch("/heroStats", z.array(z.object({ id: z.number(), localized_name: z.string(), img: z.string() })), 86400),
+    odFetch("/heroStats", z.array(z.object({ id: z.number(), localized_name: z.string(), img: z.string(), roles: z.array(z.string()).default([]) }).transform((h) => ({ ...h, roles: h.roles ?? [] }))), 86400),
     odFetch("/constants/item_ids", z.record(z.string()), 86400).catch(() => ({}) as Record<string, string>),
   ]);
   return {
-    hero: new Map(heroes.map((h) => [h.id, { name: h.localized_name, img: CDN + h.img.replace(/\?$/, "") }])),
+    hero: new Map(heroes.map((h) => [h.id, { name: h.localized_name, img: CDN + h.img.replace(/\?$/, ""), roles: h.roles }])),
     item: (id: number) => (items[String(id)] ? `${CDN}/apps/dota2/images/dota_react/items/${items[String(id)]}.png` : null),
   };
 }

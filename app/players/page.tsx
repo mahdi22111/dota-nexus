@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Users } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
+import Performance from "@/components/Performance";
 import LookupForm from "@/components/LookupForm";
 import { getPlayer, getRefs } from "@/lib/data/lookup";
 import { fmt, pct } from "@/lib/format";
@@ -32,6 +33,7 @@ export default async function PlayersPage({ searchParams }: { searchParams: { id
             <p className="text-sm text-nexus-muted">{fmt(games)} بازی، نرخ برد {pct((p.wl.win / games) * 100)}. منبع: OpenDota</p>
           </div>
         </div>
+        <Performance id={id} />
         <div className="glass rounded-2xl p-5">
           <h3 className="mb-3 font-bold">قهرمان‌های پرتکرار</h3>
           {p.heroes.filter((h) => h.games > 0).slice(0, 10).map((h) => (
