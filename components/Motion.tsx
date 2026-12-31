@@ -14,7 +14,7 @@ export default function Motion() {
       root.style.setProperty("--hero-shift", `${Math.min(window.scrollY, 500) * 0.18}px`);
     };
     const onPointer = (e: PointerEvent) => {
-      const card = (e.target as Element).closest?.<HTMLElement>(".stat-card");
+      const card = (e.target as Element).closest?.<HTMLElement>(".stat-card, .tilt, main .electric");
       if (!card) return;
       const b = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - b.left}px`);

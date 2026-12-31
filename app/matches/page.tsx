@@ -32,6 +32,12 @@ export default async function MatchesPage({ searchParams }: { searchParams: { id
             <p className="mt-2 text-sm">بیشترین برتری طلای Radiant: {fmt(Math.max(0, ...gold))}، و Dire: {fmt(Math.max(0, ...gold.map((g) => -g)))}.</p>
           ) : <p className="mt-2 text-sm text-nexus-muted">این مسابقه در OpenDota تجزیه (parse) نشده و نمودار زمانی ندارد.</p>}
         </div>
+        <div className="grid grid-cols-5 gap-2 md:grid-cols-10" dir="ltr">
+          {m.players.map((p, i) => (
+            <img key={i} src={refs.hero.get(p.hero_id)?.img} alt={refs.hero.get(p.hero_id)?.name ?? ""}
+              className={`tilt w-full rounded-lg border-b-4 ${p.isRadiant ? "border-emerald-500" : "border-nexus-red"}`} />
+          ))}
+        </div>
         {gold?.length ? <div className="glass rounded-2xl p-5"><AdvChart gold={gold} xp={m.radiant_xp_adv ?? []} /></div> : null}
         {[true, false].map((side) => (
           <div key={String(side)} className="glass overflow-x-auto rounded-2xl p-3">
@@ -44,6 +50,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: { id
                 {m.players.filter((p) => p.isRadiant === side).map((p, i) => (
                   <tr key={i} className="border-t border-nexus-border/50">
                     <td className="p-2">
+                      <img src={refs.hero.get(p.hero_id)?.img} alt="" width={64} height={36} className="mb-1 rounded-md" />
                       <b>{refs.hero.get(p.hero_id)?.name ?? p.hero_id}</b>
                       <span className="block text-xs text-nexus-muted">
                         {p.account_id ? <Link href={`/players?id=${p.account_id}`}>{p.personaname ?? p.account_id}</Link> : "Anonymous"}
@@ -73,7 +80,8 @@ export default async function MatchesPage({ searchParams }: { searchParams: { id
           <p className="text-sm text-nexus-muted">
             درصدها رتبهٔ بازیکن نسبت به بازی‌های دیگر با همان hero است (benchmark از OpenDota). پیشنهادها راهنمای کلی‌اند، نه تحلیل replay. روی hero خودتان بزنید.
           </p>
-          {m.players.map((p, i) => <Improve key={i} player={p} hero={refs.hero.get(p.hero_id)?.name ?? String(p.hero_id)} duration={m.duration} />)}
+          {m.players.map((p, i) => <Improve key={i} player={p} hero={refs.hero.get(p.hero_id)?.name ?? String(p.hero_id)} duration={m.duration} img={refs.hero.get(p.hero_id)?.img}
+            enemies={m.players.filter((o) => o.isRadiant !== p.isRadiant).map((o) => refs.hero.get(o.hero_id)?.name ?? "")} />)}
         </section>
       </div>
     );

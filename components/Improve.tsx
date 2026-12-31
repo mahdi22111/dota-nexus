@@ -1,3 +1,4 @@
+import ItemAdvice from "@/components/ItemAdvice";
 import type { MatchPlayer } from "@/lib/data/lookup";
 
 const METRICS: Record<string, [string, string]> = {
@@ -10,7 +11,9 @@ const METRICS: Record<string, [string, string]> = {
   tower_damage: ["Tower damage", "بعد از برد درگیری، سراغ tower بروید."],
 };
 
-export default function Improve({ player, hero, duration }: { player: MatchPlayer; hero: string; duration: number }) {
+type Props = { player: MatchPlayer; hero: string; img?: string; duration: number; enemies: string[] };
+
+export default function Improve({ player, hero, img, duration, enemies }: Props) {
   const scores = Object.entries(METRICS)
     .map(([key, [label, tip]]) => ({ label, tip, pct: player.benchmarks?.[key]?.pct }))
     .filter((s): s is { label: string; tip: string; pct: number } => typeof s.pct === "number")
@@ -23,6 +26,7 @@ export default function Improve({ player, hero, duration }: { player: MatchPlaye
   return (
     <details className="glass rounded-xl p-4">
       <summary className="cursor-pointer font-bold">
+        <img src={img} alt="" width={64} height={36} className="me-3 inline-block rounded-md align-middle" />
         <span dir="ltr">{hero}</span> <span className="text-sm font-normal text-nexus-muted">{player.personaname ?? "Anonymous"}</span>
       </summary>
       <div className="mt-4 space-y-3 text-sm">
@@ -39,6 +43,7 @@ export default function Improve({ player, hero, duration }: { player: MatchPlaye
           {weak.map((s) => <li key={s.label}><b>{s.label}:</b> {s.tip}</li>)}
           {per10 > 2.5 && <li><b>Deaths:</b> زیاد مرده‌اید. قبل از جلو رفتن، minimap و جای حریف‌ها را چک کنید.</li>}
         </ul>
+        <ItemAdvice player={player} enemies={enemies} />
       </div>
     </details>
   );
