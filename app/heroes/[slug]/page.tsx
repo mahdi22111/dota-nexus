@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Ban, Crown, Swords, Target } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import StatCard from "@/components/StatCard";
-import EmptyState from "@/components/EmptyState";
+import Matchups from "@/components/Matchups";
 import SampleNote from "@/components/SampleNote";
 import DemoBanner from "@/components/DemoBanner";
 import { getSnapshot } from "@/lib/data";
@@ -58,18 +58,7 @@ export default async function HeroDetailPage({ params }: { params: { slug: strin
         <SampleNote matches={hero.matches} />
       </section>
 
-      <EmptyState
-        icon={Target}
-        tone="gold"
-        title="تحلیل‌های عمیق‌تر هنوز فعال نیستند"
-        body="این بخش‌ها به داده‌ی مسابقات تک‌تک نیاز دارند. OpenDota در endpoint فعلی این اطلاعات را جمع‌بندی‌شده می‌دهد، پس تا اضافه شدن منبع جدید، چیزی ساخته یا تخمین زده نمی‌شود."
-        items={[
-          "نرخ برد بر اساس رده‌ی رتبه‌بندی",
-          "عملکرد بر اساس موقعیت (پوزیشن ۱ تا ۵)",
-          "ساخت آیتم و مهارت‌های محبوب",
-          "قهرمان‌های مقابل و هم‌تیمی",
-        ]}
-      />
+      <Matchups name={hero.name} />
     </div>
   );
 }
