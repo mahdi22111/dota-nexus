@@ -3,6 +3,8 @@ import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import Ambient from "@/components/Ambient";
 import Sidebar from "@/components/Sidebar";
+import QuickSearch from "@/components/QuickSearch";
+import { getSnapshot } from "@/lib/data";
 import Motion from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
     title: "Dota Nexus | آمار و متای Dota 2 به فارسی",
     description: DESCRIPTION,
     url: "/",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
@@ -48,7 +51,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const heroes = (await getSnapshot()).heroes.map((h) => h.name);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -64,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Ambient />
         <Motion />
+        <QuickSearch heroes={heroes} />
         <div className="flex min-h-screen flex-col md:flex-row">
           <Sidebar />
           <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-10">

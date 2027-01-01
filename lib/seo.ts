@@ -17,6 +17,7 @@ export function pageMeta(title: string, description: string, path: string, index
       title: `${title} | ${SITE_NAME}`,
       description,
       url: path,
+      images: ["/opengraph-image"],
       siteName: SITE_NAME,
       locale: "fa_IR",
       type: "website",

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { wilson } from "@/lib/stats";
+import PendulumWave from "@/components/PendulumWave";
 import StatCard from "@/components/StatCard";
 import TopTable from "@/components/TopTable";
 import HeroPickChart from "@/components/HeroPickChart";
@@ -66,6 +67,8 @@ export default async function DashboardPage() {
           </div>
         </div>
       </section>
+
+      <PendulumWave />
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold">آمار کلی</h2>
